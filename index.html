@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 运营后台 · 产品演示</title>
+<style>
+  :root { --bg: #070707; --ink: #f4f1ea; --muted: #a39f96; --line: rgba(255,255,255,.12); --gold: #d9b06a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(1100px 620px at 50% -8%, #1b1610 0%, var(--bg) 62%); color: var(--ink); font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.6; min-height: 100vh; }
+  main { max-width: 1080px; margin: 0 auto; padding: 56px 20px 72px; }
+  .eyebrow { color: var(--gold); letter-spacing: .32em; font-size: 12px; margin: 0 0 14px; }
+  h1 { margin: 0; font-size: clamp(30px, 5vw, 46px); font-weight: 700; letter-spacing: .03em; text-wrap: balance; }
+  .sub { margin: 6px 0 0; color: var(--muted); font-size: clamp(16px, 2.2vw, 20px); letter-spacing: .04em; }
+  .lead { margin: 18px 0 30px; color: var(--muted); max-width: 62ch; font-size: 15px; }
+  .player { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 40px 120px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(217,176,106,.08); }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+  .note { margin: 12px 2px 0; color: var(--muted); font-size: 13px; }
+  h2 { margin: 44px 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .2em; color: var(--gold); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+  li { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: rgba(255,255,255,.025); min-width: 0; }
+  li b { display: block; font-size: 16px; font-weight: 600; }
+  li span { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  li time { float: right; color: var(--gold); font-size: 12.5px; font-variant-numeric: tabular-nums; cursor: pointer; border: 1px solid rgba(217,176,106,.35); border-radius: 999px; padding: 1px 9px; margin-left: 10px; background: none; font-family: inherit; }
+  li time:hover, li time:focus-visible { background: rgba(217,176,106,.14); outline: none; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">PRODUCT DEMO</p>
+  <h1>AI 运营后台</h1>
+  <p class="sub">AI Operations Console</p>
+  <p class="lead">把目标、人脉、项目、会议与研究连成一张网的内部运营系统。视频约 2 分钟，中英文字幕。<br>An internal operations system that connects goals, people, projects, meetings and research. About 2 minutes, with Chinese and English subtitles.</p>
+
+  <div class="player"><video id="v" controls playsinline preload="metadata" poster="poster.jpg" src="demo.mp4"></video></div>
+  <p class="note">视频中的人物、机构与数据均为虚构。 · All people, organisations and data shown are fictional.</p>
+
+  <h2>视频内容 · IN THIS VIDEO</h2>
+  <ul>
+    <li><time tabindex="0" role="button" data-t="6">0:06</time><b>总览</b><span>Overview: one live graph of the whole business</span></li>
+    <li><time tabindex="0" role="button" data-t="20">0:20</time><b>人脉与资源</b><span>People &amp; resources, matched automatically</span></li>
+    <li><time tabindex="0" role="button" data-t="32">0:32</time><b>目标与项目</b><span>Goals &amp; projects with progress and gaps</span></li>
+    <li><time tabindex="0" role="button" data-t="44">0:44</time><b>行程会面</b><span>Meetings linked to people and projects</span></li>
+    <li><time tabindex="0" role="button" data-t="52">0:52</time><b>会议助手</b><span>Meeting assistant: live transcription and prompts</span></li>
+    <li><time tabindex="0" role="button" data-t="85">1:25</time><b>研究自动推进</b><span>Research: collect, analyse, draft, review, approve, publish</span></li>
+  </ul>
+
+  <footer>权限分级 · 操作留痕 · 删除可恢复 · 外部内容安全筛选 · 中英双语界面 · 800+ 项自动化测试<br>Role-based access · Full audit trail · Recoverable deletes · External content screening · Bilingual interface · 800+ automated tests</footer>
+</main>
+<script>
+  const v = document.getElementById('v');
+  const jump = e => { const t = e.target.closest('time[data-t]'); if (!t) return; if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); v.currentTime = Number(t.dataset.t); v.play().catch(() => {}); v.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  document.addEventListener('click', jump); document.addEventListener('keydown', jump);
+</script>
+</body>
+</html>
